@@ -24,17 +24,28 @@ chmod +x *.sh
 
 ## Usage
 
+
 1. **Install Dependencies**
    ```sh
    ./dependencies.sh
    ```
-2. **Set Up Cron Jobs**
+
+2. **Set Up Environment**
+   Copy the sample environment file and update all variables as needed:
+   ```sh
+   cp .env.sample .env
+   ```
+
+3. **Set Up Cron Jobs**
    ```sh
    ./cron.sh
    ```
-3. **Run Backup**
+
+4. **Run Backup**
    ```sh
-   ./backup.sh
+   ./backup.sh files        # Backup website files only
+   ./backup.sh databases    # Backup databases only
+   ./backup.sh all          # Backup both files and databases
    ```
 
 > **Note:**
@@ -45,5 +56,3 @@ chmod +x *.sh
 - restic (if used in backup.sh)
 - Proper permissions to execute scripts
 
-## License
-Specify your license here.
